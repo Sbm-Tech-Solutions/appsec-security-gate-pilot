@@ -1,6 +1,15 @@
-function greet(name) {
-  return `Hello, ${name}`;
-}
+import sqlite3
 
-console.log(greet("AppSec"));
-console.log("Security gate clean PR test");
+def search_user(username):
+    connection = sqlite3.connect(":memory:")
+    connection.execute("CREATE TABLE users (username TEXT)")
+    connection.execute("INSERT INTO users VALUES ('demo')")
+
+    # Intentionally vulnerable: CWE-89
+    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    result = connection.execute(query).fetchall()
+
+    connection.close()
+    return result
+
+search_user("demo")
